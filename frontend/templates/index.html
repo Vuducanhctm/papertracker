@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaperTracker - Theo dõi paper khoa học</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- AUTH PAGE -->
+<div id="auth-page"></div>
+
+<!-- MAIN APP -->
+<div id="main-app" class="hidden">
+  <div id="app">
+    <!-- HEADER -->
+    <header>
+      <div>
+        <div class="logo">📄 Paper<span>Tracker</span></div>
+        <div style="font-size:11px;color:var(--accent2);letter-spacing:0.3px;margin-top:2px;">VŨ ĐỨC ANH - 24880204</div>
+      </div>
+      <div class="user-info">
+        <div class="avatar" id="user-avatar">?</div>
+        <span id="user-name"></span>
+        <button class="logout-btn" onclick="showNotificationPanel()" style="position:relative;font-size:18px;padding:4px 10px;" title="Thông báo">🔔<span id="notif-badge" class="hidden" style="position:absolute;top:-4px;right:-4px;background:#ff5a6e;color:#fff;font-size:10px;padding:1px 5px;border-radius:10px;"></span></button>
+        <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- SIDEBAR -->
+      <nav class="sidebar">
+        <div class="menu-section">Menu</div>
+        <button class="menu-item" data-page="papers" onclick="activeTopicId=null; navigateTo('papers')">
+          <span class="icon">📰</span><span>Tất cả Paper</span>
+        </button>
+        <button class="menu-item" data-page="favorites" onclick="navigateTo('favorites')">
+          <span class="icon">❤️</span><span>Yêu thích</span>
+        </button>
+        <button class="menu-item" data-page="stats" onclick="navigateTo('stats')">
+          <span class="icon">📊</span><span>Thống kê</span>
+        </button>
+
+        <div class="menu-section">Chủ đề</div>
+        <button class="menu-item" data-page="topics" onclick="navigateTo('topics')">
+          <span class="icon">⚙️</span><span>Quản lý chủ đề</span>
+        </button>
+        <div id="sidebar-topics"></div>
+      </nav>
+
+      <!-- CONTENT -->
+      <main class="content" id="content">
+        <div class="loading"><div class="spinner"></div></div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
